@@ -30,7 +30,7 @@ repos:
         args: [--persona=pedantic]
 
   - repo: https://github.com/gulfofmaine/odp-releaser
-    rev: 5fadb7bf092a46fad098cee01008b2be733e7126 # frozen: main
+    rev: 4a3bcc5850bb7bb423f41ba9ac9826205fc1f379 # frozen: main
     hooks:
       - id: validate-deploy-targets
 
