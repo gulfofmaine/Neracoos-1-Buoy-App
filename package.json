@@ -75,7 +75,7 @@
     "@types/geojson": "^7946.0.16",
     "@types/glob": "^9.0.0",
     "@types/history": "^5.0.0",
-    "@types/node": "26.6.10",
+    "@types/node": "26.6.11",
     "@types/react": "19.3.2",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
