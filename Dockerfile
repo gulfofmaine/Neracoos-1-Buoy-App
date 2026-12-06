@@ -38,7 +38,9 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 # ENV NEXT_TELEMETRY_DISABLED 1
 
-RUN npm run build
+# The Sentry build plugin uploads client source maps when this optional secret is provided,
+# then deletes the maps either way so they are not shipped in the image.
+RUN --mount=type=secret,id=sentry_auth_token,env=SENTRY_AUTH_TOKEN npm run build
 
 # Production image, copy all the files and run next
 FROM base AS runner

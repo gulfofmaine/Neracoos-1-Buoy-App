@@ -62,22 +62,17 @@ module.exports = withSentryConfig(nextConfig, {
   // For all available options, see:
   // https://github.com/getsentry/sentry-webpack-plugin#options
 
-  // Suppresses source map uploading logs during build
-  silent: true,
   org: "gulf-of-maine-research-institu",
   project: "neracoos-mariners-dashboard",
+  // Source maps are uploaded during the Docker build (SENTRY_AUTH_TOKEN comes in as a BuildKit secret),
+  // then deleted so they are not served publicly. The CI getsentry/action-release step owns the release itself.
+  release: { create: false, finalize: false },
   // For all available options, see:
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
 
   // Upload a larger set of source maps for prettier stack traces (increases build time)
   widenClientFileUpload: true,
 
-  // Transpiles SDK to be compatible with IE11 (increases bundle size)
-  transpileClientSDK: true,
-
   // Routes browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers (increases server load)
   tunnelRoute: "/monitoring",
-
-  // Hides source maps from generated client bundles
-  hideSourceMaps: true,
 })
