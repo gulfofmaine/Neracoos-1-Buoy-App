@@ -9,7 +9,7 @@ test.describe("Platform A01", () => {
     await page.goto("/")
     await page.getByRole("button", { name: "Stations" }).click()
     await page.getByRole("link", { name: "Massachusetts Bay", exact: true }).click()
-    await expect(await page.getByRole("heading", { name: "Platforms in Massachusetts Bay" })).toBeVisible()
+    await expect(await page.getByRole("heading", { name: "Stations in Massachusetts Bay" })).toBeVisible()
     await page.getByRole("link", { name: "A01: Massachusetts Bay" }).click()
     await expect(await page.getByText("Station A01")).toBeVisible()
   })

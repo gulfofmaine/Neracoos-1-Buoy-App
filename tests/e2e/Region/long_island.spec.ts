@@ -11,7 +11,7 @@ test.describe("Region: Long Island", () => {
       .getByText(/Long Island/)
       .first()
       .click()
-    await expect(page.getByText(/Platforms in Long Island Sound/).first()).toBeVisible()
+    await expect(page.getByText(/Stations in Long Island Sound/).first()).toBeVisible()
   })
 
   test("Shows only a subset of platforms", async ({ page }) => {
@@ -19,7 +19,7 @@ test.describe("Region: Long Island", () => {
     await expect(
       page
         .locator("h2")
-        .getByText(/Platforms in Long Island Sound/)
+        .getByText(/Stations in Long Island Sound/)
         .first(),
     ).toBeVisible()
     await expect(await page.locator(".list-group").locator(":scope > *").count()).toBeGreaterThan(4)
