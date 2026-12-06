@@ -9,7 +9,7 @@ test.describe("Platfrom 44007", () => {
     await page.goto("/")
     await page.getByRole("button", { name: "Stations" }).click()
     await page.getByRole("link", { name: "Southern Maine Coast", exact: true }).click()
-    await expect(await page.getByRole("heading", { name: "Platforms in Southern Maine Coast" })).toBeVisible()
+    await expect(await page.getByRole("heading", { name: "Stations in Southern Maine Coast" })).toBeVisible()
     await page.getByRole("link", { name: "Casco Bay" }).click()
     await expect(await page.getByText("Station 44007")).toBeVisible()
   })

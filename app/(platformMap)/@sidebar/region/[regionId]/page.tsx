@@ -19,7 +19,7 @@ export default function RegionSidebar(props: { params: Promise<{ regionId: strin
 
   return (
     <div className="d-flex flex-column region-list-container">
-      <h2>Platforms in {region.name}</h2>
+      <h2>Stations in {region.name}</h2>
 
       <div className="d-flex flex-row mb-2 align-items-center">
         <div className="d-flex col-6">

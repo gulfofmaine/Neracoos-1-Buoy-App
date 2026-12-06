@@ -43,7 +43,7 @@ test("Navigate speed", async ({ page, performance }) => {
   performance.sampleStart("Navigate-Regions")
   await page.getByRole("button", { name: "Stations" }).click()
   await page.getByRole("link", { name: "Southern Maine Coast", exact: true }).click()
-  await expect(await page.getByRole("heading", { name: "Platforms in Southern Maine Coast" })).toBeVisible()
+  await expect(await page.getByRole("heading", { name: "Stations in Southern Maine Coast" })).toBeVisible()
   performance.sampleEnd("Navigate-Regions")
 
   performance.sampleStart("Navigate-Platform")
