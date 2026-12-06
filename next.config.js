@@ -16,6 +16,7 @@ const nextConfig = {
   allowedDevOrigins: ["localhost", "127.0.0.1"],
   experimental: {
     craCompat: false,
+    agentUpgrade: "latest",
   },
   // Remove this to leverage Next.js' static image handling
   // read more here: https://nextjs.org/docs/api-reference/next/image
