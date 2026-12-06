@@ -375,13 +375,13 @@ jobs:
           context: .
           push: true
           tags: gmri/neracoos-mariners-dashboard:${{ steps.tagName.outputs.tag }}
+          # npm run build must rerun so the Sentry plugin uploads source maps; a secret mount does not bust the cache.
           no-cache: true
           build-args: |
             NEXT_PUBLIC_ERDDAP_SERVICE=https://buoybarn.neracoos.org
             NEXT_PUBLIC_SENTRY_DSN=${{ secrets.SENTRY_DSN_PROD }}
-
-      - name: Copy Next.JS sourcemaps
-        run: docker run -v $PWD:/opt/mount --rm --entrypoint cp gmri/neracoos-mariners-dashboard -r /app/.next /opt/mount/next-build
+          secrets: |
+            sentry_auth_token=${{ secrets.SENTRY_AUTH_TOKEN }}
 
       - name: Create Sentry Release
         uses: getsentry/action-release@2e505a70ff06dac263413242aa3617fec90134e5 # v3.9.1
@@ -392,8 +392,6 @@ jobs:
         with:
           environment: production
           release: ${{ steps.tagName.outputs.tag }}
-          sourcemaps: ./next-build
-          inject: false
 
   release:
     name: Notify deploy repo of new release
@@ -468,13 +466,13 @@ jobs:
           context: .
           push: true
           tags: gmri/neracoos-mariners-dashboard:${{ steps.tagName.outputs.tag }}
+          # npm run build must rerun so the Sentry plugin uploads source maps; a secret mount does not bust the cache.
           cache-from: type=local,src=/tmp/.buildx-cache
           build-args: |
             NEXT_PUBLIC_ERDDAP_SERVICE=https://buoybarn.neracoos.org
             NEXT_PUBLIC_SENTRY_DSN=${{ secrets.SENTRY_DSN_DEV }}
-
-      - name: Copy Next.JS sourcemaps
-        run: docker run -v $PWD:/opt/mount --rm --entrypoint cp gmri/neracoos-mariners-dashboard -r /app/.next /opt/mount/next-build
+          secrets: |
+            sentry_auth_token=${{ secrets.SENTRY_AUTH_TOKEN }}
 
       - name: Create Sentry Release
         uses: getsentry/action-release@2e505a70ff06dac263413242aa3617fec90134e5 # v3.9.1
@@ -485,8 +483,6 @@ jobs:
         with:
           environment: dev
           release: ${{ steps.tagName.outputs.tag }}
-          sourcemaps: ./next-build
-          inject: false
 
   release_dev:
     name: Notify deploy repo of new dev
