@@ -1,5 +1,4 @@
-// Types come from the same declaration file `@highcharts/react` uses, as `highcharts` itself resolves to a different copy
-import type { Options } from "highcharts/highcharts.src"
+import type { Options } from "highcharts"
 
 /**
  * Options shared by every chart.
