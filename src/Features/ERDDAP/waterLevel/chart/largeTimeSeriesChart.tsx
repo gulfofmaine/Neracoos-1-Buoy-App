@@ -19,7 +19,7 @@ import { shortestDisplayIso } from "Shared/time"
 
 const chartOptions = {
   ...baseChartOptions,
-  chart: { style: { padding: "10px", border: "1px solid #d3d3d3" } },
+  chart: { borderWidth: 1, borderColor: "#d3d3d3", spacing: [20, 20, 20, 20] },
 }
 
 const bandLabelStyle = { fontSize: "11px", color: "gray" }
