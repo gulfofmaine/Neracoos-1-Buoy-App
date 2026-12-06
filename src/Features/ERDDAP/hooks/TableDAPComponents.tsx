@@ -4,6 +4,8 @@
 import { useQueries, useQueryClient } from "@tanstack/react-query"
 import { tabledapHtmlUrl } from "Shared/erddap/tabledap"
 import { aWeekAgoRounded } from "Shared/time"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import * as React from "react"
 
 import { PlatformLoadingAlert, WarningAlert } from "components/Alerts"
@@ -11,7 +13,7 @@ import { DataTimeSeries } from "Shared/timeSeries"
 import { PlatformTimeSeries } from "../types"
 import { defaultQueryConfig } from "./hookConfig"
 
-import { getDatasetGroup, groupByServerDatasetConstraint, useDataset } from "./tabledap"
+import { NO_DATA, erddapRetry, getDatasetGroup, groupByServerDatasetConstraint, useDataset } from "./tabledap"
 
 interface UseDatasetsProps {
   children: (props: UseDatasetsRenderProps) => React.ReactNode
@@ -48,13 +50,19 @@ export const UseDatasets: React.FunctionComponent<UseDatasetsProps> = ({
   const fetchGroups = groupByServerDatasetConstraint(timeSeries)
   const queryClient = useQueryClient()
 
+  const pathname = usePathname()
+
   startTime = startTime ?? aWeekAgoRounded()
+
+  const invertedRange = Boolean(startTime && endTime && startTime > endTime)
 
   const results: UseQueryGroupResult[] | undefined = useQueries({
     queries: fetchGroups.map((group) => ({
       ...defaultQueryConfig,
       queryKey: ["erddap-dataset", group.datasets, startTime, endTime],
       queryFn: () => getDatasetGroup(group, startTime, endTime),
+      retry: erddapRetry,
+      enabled: !invertedRange,
     })),
   })
 
@@ -62,9 +70,18 @@ export const UseDatasets: React.FunctionComponent<UseDatasetsProps> = ({
     return <h4>Results are not available</h4>
   }
 
+  if (invertedRange) {
+    return (
+      <WarningAlert>
+        The start date is after the end date. <Link href={pathname}>Reset to the default dates</Link>
+      </WarningAlert>
+    )
+  }
+
   const loadingGroups = results.filter((group) => group.isLoading)
   const errorGroups = results.filter((group) => group.error)
   const loadedGroups = results.filter((group) => group.data)
+  const allNoData = errorGroups.length > 0 && errorGroups.every((group) => (group.error as Error)?.message === NO_DATA)
 
   const loadedDatasets: DataTimeSeries[] = []
 
@@ -121,7 +138,17 @@ export const UseDatasets: React.FunctionComponent<UseDatasetsProps> = ({
         ? loadingDatasetName.map((d, index) => <PlatformLoadingAlert time_series={d} key={`loading-alert-${index}`} />)
         : null}
 
-      {errorGroups.length > 0 ? <WarningAlert>Error loading datasets</WarningAlert> : null}
+      {errorGroups.length > 0 ? (
+        <WarningAlert>
+          {allNoData ? (
+            <>
+              No data available for the selected timeframe. <Link href={pathname}>Reset to the default dates</Link>
+            </>
+          ) : (
+            "Error loading datasets"
+          )}
+        </WarningAlert>
+      ) : null}
 
       {loadedDatasets.length > 0 ? children({ datasets: loadedDatasets }) : null}
     </React.Fragment>

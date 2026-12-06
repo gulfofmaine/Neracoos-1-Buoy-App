@@ -14,7 +14,47 @@ import { DataTimeSeries } from "Shared/timeSeries"
 import { PlatformTimeSeries, FetchGroup } from "../types"
 import { defaultQueryConfig } from "./hookConfig"
 
-const FORBIDDEN = "Forbidden"
+export const FORBIDDEN = "Forbidden"
+export const NO_DATA = "No data"
+
+/** Whether react-query should retry a failed ERDDAP request */
+export function erddapRetry(failureCount: number, error: Error): boolean {
+  if (error.message === FORBIDDEN || error.message === NO_DATA) {
+    return false
+  }
+  return failureCount < 3
+}
+
+/**
+ * Throw an appropriate error for non-ok ERDDAP responses.
+ *
+ * ERDDAP returns a 404 with a plain text body when a query has no results,
+ * which is expected and should not be reported to Sentry.
+ */
+export async function checkErddapResponse(result: Response, url: string): Promise<void> {
+  if (result.ok) {
+    return
+  }
+
+  if (result.status === 403) {
+    Sentry.captureMessage("Forbidden response")
+    throw new Error(FORBIDDEN)
+  }
+
+  let body = ""
+  try {
+    body = await result.text()
+  } catch {
+    body = ""
+  }
+
+  if (result.status === 404 && body.includes("no matching results")) {
+    throw new Error(NO_DATA)
+  }
+
+  Sentry.captureMessage(`Unknown error with status code ${result.status}`, { extra: { url, body } })
+  throw new Error(`ERDDAP request failed with status code ${result.status}`)
+}
 
 export const getDataset = (timeSeries: PlatformTimeSeries, startTime?: Date, endTime?: Date) => {
   return async () => {
@@ -31,20 +71,16 @@ export const getDataset = (timeSeries: PlatformTimeSeries, startTime?: Date, end
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), 30000)
 
-    const result = await fetch(url, { signal: controller.signal })
+    let json: ErddapJson
+    try {
+      const result = await fetch(url, { signal: controller.signal })
 
-    if (!result.ok) {
-      if (result.status === 403) {
-        Sentry.captureMessage("Forbidden response")
-        throw new Error(FORBIDDEN)
-      } else {
-        Sentry.captureMessage(`Unknown error with status code ${result.status}`)
-      }
+      await checkErddapResponse(result, url)
+
+      json = (await result.json()) as ErddapJson
+    } finally {
+      clearTimeout(timeoutId)
     }
-
-    const json = (await result.json()) as ErddapJson
-
-    clearTimeout(timeoutId)
 
     const resultTimeSeries = resultToTimeseries(json, [timeSeries.variable])
 
@@ -84,7 +120,7 @@ export function useDataset(timeSeries?: PlatformTimeSeries, startTime?: Date, en
         setEnabled(false)
         return false
       }
-      return true
+      return erddapRetry(failureCount, error)
     },
     ...defaultQueryConfig,
   })
@@ -131,20 +167,16 @@ export const getDatasetGroup = async (fetchGroup: FetchGroup, startTime?: Date, 
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), 10000)
 
-  const result = await fetch(url, { signal: controller.signal })
+  let json: ErddapJson
+  try {
+    const result = await fetch(url, { signal: controller.signal })
 
-  if (!result.ok) {
-    if (result.status === 403) {
-      Sentry.captureMessage("Forbidden response")
-      throw new Error(FORBIDDEN)
-    } else {
-      Sentry.captureMessage(`Unknown error with status code ${result.status}`)
-    }
+    await checkErddapResponse(result, url)
+
+    json = (await result.json()) as ErddapJson
+  } finally {
+    clearTimeout(timeoutId)
   }
-
-  const json = (await result.json()) as ErddapJson
-
-  clearTimeout(timeoutId)
 
   const resultTimeSeries = resultToTimeseries(
     json,
@@ -191,7 +223,7 @@ export function useDatasets(timeSeries: PlatformTimeSeries[], startTime?: Date) 
         setEnabled(false)
         return false
       }
-      return true
+      return erddapRetry(failureCount, error)
     },
     ...defaultQueryConfig,
   })
