@@ -63,6 +63,7 @@ In early 2024, the Mariner's Dashboard was migrated to Next.js after being intia
 
 - To only run unit tests, run `npm run test:unit`
 - To only run storybook tests, run `npm run test:storybook`. Storybook tests require some variety of server to be running, either the `make up` dev server, or `make serve` pre-built server.
+  - Run from the host (outside Docker, e.g. a plain `npx vitest run`), some chart and data-driven stories are currently likely to fail with `Matcher did not succeed in time`. These include `Charts`, `WindTimeSeries`, `largeTimeSeriesChart`, and the `*-configurable` stories. This comes from running them in the wrong environment, not from a broken change. Run them the way CI does, with `make test` (inside the `client` container).
 - You can also run `npm run test:coverage` to generate code coverage.
 
 ### Integration Tests

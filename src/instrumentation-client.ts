@@ -35,6 +35,10 @@ Sentry.init({
 
   dataCollection,
 
+  // Send events through our own server to get past ad-blockers. The server
+  // answers this path with serveTunnelIntegration (sentry.server.config.ts).
+  tunnel: { path: "/monitoring" },
+
   // Adjust this value in production, or use tracesSampler for greater control
   tracesSampleRate: process.env.NODE_ENV === "development" ? 1 : 0.05,
 
