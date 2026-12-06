@@ -8,8 +8,8 @@ up: down
 	# rm -r node_modules/ || true
 	# rm -r .eslintcache || true
 	docker compose -f docker-compose.dev.yaml build
-	docker compose -f docker-compose.dev.yaml up -d
-	docker compose -f docker-compose.dev.yaml logs -f
+	docker compose -f docker-compose.dev.yaml up -d client
+	docker compose -f docker-compose.dev.yaml logs -f client
 
 serve: down
 	docker compose build client
