@@ -23,7 +23,11 @@ Sentry.init({
   // Setting this option to true will print useful information to the console while you're setting up Sentry.
   debug: false,
 
-  integrations: process.env.SENTRY_SPOTLIGHT
-    ? [Sentry.spotlightIntegration({ sidecarUrl: process.env.SENTRY_SPOTLIGHT })]
-    : [],
+  integrations: [
+    // Forwards browser events sent to the tunnel (see instrumentation-client.ts) on to Sentry
+    Sentry.serveTunnelIntegration({ path: "/monitoring" }),
+    ...(process.env.SENTRY_SPOTLIGHT
+      ? [Sentry.spotlightIntegration({ sidecarUrl: process.env.SENTRY_SPOTLIGHT })]
+      : []),
+  ],
 })
