@@ -41,15 +41,24 @@ const screenshotAfterEach: VitestAfterEach = async ({ canvasElement, parameters,
     await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
   }
 
+  // Vitest hands Playwright a CSS path for the element, and without an id that path is positional
+  // (`html > body > div:nth-child(6)`). Highcharts and react-bootstrap add and remove nodes on <body>, so the
+  // path can go stale before the screenshot and Playwright then waits for an element that never matches.
+  // A unique id makes the path `#<id>`.
+  if (!canvasElement.id) {
+    canvasElement.id = `screenshot-${id}`
+  }
+
   // toMatchScreenshot retries until the image is stable. Highcharts animations are disabled above, so the
-  // first frame is the final one.
+  // first frame is the final one. The screenshot timeout makes a stalled capture fail with Playwright's call
+  // log instead of an empty "Matcher did not succeed in time" at the test timeout.
   await expect.element(page.elementLocator(canvasElement)).toMatchScreenshot(id, {
     comparatorName: "pixelmatch",
     comparatorOptions: {
       threshold: 0.1,
       allowedMismatchedPixelRatio: 0.001,
     },
-    screenshotOptions: { animations: "disabled" },
+    screenshotOptions: { animations: "disabled", timeout: 10_000 },
   })
 }
 
