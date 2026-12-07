@@ -5,10 +5,6 @@ import { PlatformLoadingAlert } from "./platform_loading"
 const meta: Meta<typeof PlatformLoadingAlert> = {
   component: PlatformLoadingAlert,
   title: "Components/Alerts/PlatformLoading",
-  parameters: {
-    // Baseline added in A1 (#4625)
-    skipScreenshot: true,
-  },
 }
 
 export default meta

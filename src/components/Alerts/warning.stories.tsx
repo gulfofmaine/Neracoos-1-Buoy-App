@@ -5,10 +5,6 @@ import { WarningAlert } from "./warning"
 const meta: Meta<typeof WarningAlert> = {
   component: WarningAlert,
   title: "Components/Alerts/Warning",
-  parameters: {
-    // Baseline added in A1 (#4625)
-    skipScreenshot: true,
-  },
 }
 
 export default meta

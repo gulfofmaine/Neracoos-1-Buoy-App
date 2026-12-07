@@ -56,7 +56,10 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: playwright({}),
+            provider: playwright({
+              // Pin locale/timezone so host settings can't leak into toLocaleString() output
+              contextOptions: { locale: "en-US", timezoneId: "UTC" },
+            }),
             // Fixed viewport so screenshot baselines are the same size everywhere
             viewport: { width: 1280, height: 900 },
             instances: [{ browser: "chromium" }],

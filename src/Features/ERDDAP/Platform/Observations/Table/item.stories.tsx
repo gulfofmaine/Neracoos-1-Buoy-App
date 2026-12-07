@@ -9,8 +9,6 @@ export default {
   component: TableItem,
   title: "ERDDAP/ObservationTable/Item",
   parameters: {
-    // Baseline added in A1 (#4625)
-    skipScreenshot: true,
     storyshots: {
       disable: true,
     },
