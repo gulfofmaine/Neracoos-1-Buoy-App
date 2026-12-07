@@ -10,6 +10,116 @@ Fixes:
 
 Dependency updates:
 
+# 1.2.1 - 12/06/2026
+
+Changes:
+
+- Add not-found page and 404 for unknown platforms by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4535
+
+Fixes:
+
+- Fix extra borders on WL charts by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4619
+- Stop reporting empty ERDDAP results to Sentry by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4617
+- Upload Sentry source maps from the Docker build by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4620
+- Change region heading to Stations by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4618
+- Fix Sentry tunnel deprecation and instrumentation location by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4628
+
+Dependency updates:
+
+- Bump jdx/mise-action from 5.2.2 to 5.2.3 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4522
+- Bump the react-query group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4521
+- Bump follow-redirects from 1.16.1 to 1.16.2 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4523
+- Bump https://github.com/gulfofmaine/odp-releaser from 35fa7c77e61b22f0c69371bb981a7ecf661455a4 to 35897d863fd63da9382ad0c5202459d0e7f4d41b by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4526
+- Bump jdx/mise-action from 5.2.3 to 5.2.4 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4525
+- Bump the storybook group with 8 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4524
+- Bump react-redux from 9.3.0 to 9.3.1 in the redux group by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4529
+- Bump the storybook group with 8 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4528
+- Update dependency node to v26.13.0 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4527
+- Bump @sentry/nextjs from 11.9.0 to 11.10.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4533
+- Bump @types/node from 26.6.5 to 26.6.6 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4532
+- Update node Docker tag to v26.13.0 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4530
+- Bump @estruyf/github-actions-reporter from 1.13.0 to 1.14.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4534
+- Bump @vitejs/plugin-react from 6.1.2 to 6.2.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4538
+- Bump eslint from 10.13.0 to 10.14.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4540
+- Bump the react-query group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4537
+- Bump jdx/mise-action from 5.2.4 to 5.2.6 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4536
+- Bump https://github.com/gulfofmaine/odp-releaser from 35897d863fd63da9382ad0c5202459d0e7f4d41b to 716b59159edf9575473faefb9d779fd6458f417c by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4547
+- Bump https://github.com/zizmorcore/zizmor-pre-commit from v1.31.1 to 1.32.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4546
+- Bump the vitest group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4545
+- Bump the next group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4544
+- Bump the react-query group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4543
+- Bump the codeql-action group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4541
+- Bump the react-query group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4552
+- Bump docker/login-action from 4.7.0 to 4.8.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4551
+- Bump the next group across 1 directory with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4549
+- Bump @reduxjs/toolkit from 2.13.0 to 2.14.0 in the redux group across 1 directory by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4550
+- Bump jsdom from 30.1.3 to 31.0.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4557
+- Bump @sentry/nextjs from 11.10.0 to 11.11.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4558
+- Bump the playwright group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4555
+- Bump the codeql-action group across 1 directory with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4548
+- Bump jdx/mise-action from 5.2.6 to 5.2.7 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4553
+- Bump the storybook group across 1 directory with 8 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4554
+- Bump @vitejs/plugin-react from 6.2.1 to 6.3.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4560
+- Bump the react-query group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4559
+- Update dependency node to v26.13.1 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4562
+- Bump https://github.com/gulfofmaine/odp-releaser from 716b59159edf9575473faefb9d779fd6458f417c to 8f2bb6657c6ed7891105c501c4dd6fbf271990db by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4565
+- Bump @testing-library/user-event from 14.6.8 to 14.6.9 in the testing-library group by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4564
+- Bump the next group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4563
+- Bump @sentry/nextjs from 11.11.0 to 11.12.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4567
+- Bump the storybook group with 8 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4566
+- Bump @testing-library/user-event from 14.6.9 to 14.6.10 in the testing-library group by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4571
+- Update docker/dockerfile Docker tag to v1.29 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4570
+- Bump https://github.com/rbubley/mirrors-prettier from v3.9.10 to 3.10.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4573
+- Update node Docker tag to v26.13.1 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4569
+- Bump jsdom from 31.0.0 to 31.0.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4576
+- Bump jdx/mise-action from 5.2.7 to 5.2.8 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4575
+- Bump eslint from 10.14.0 to 10.15.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4581
+- Bump the playwright group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4580
+- Bump @testing-library/user-event from 14.6.10 to 14.6.12 in the testing-library group by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4579
+- Bump jdx/mise-action from 5.2.8 to 5.2.9 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4578
+- Bump j178/prek-action from 3.1.0 to 3.1.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4577
+- Bump https://github.com/gulfofmaine/odp-releaser from 8f2bb6657c6ed7891105c501c4dd6fbf271990db to f72d177ef751e0dcd4db9fae55afb2d19427d25b by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4583
+- Bump @sentry/nextjs from 11.12.0 to 11.13.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4582
+- Bump @sentry/nextjs from 11.13.0 to 11.14.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4586
+- Bump the vitest group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4585
+- Bump the react-query group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4584
+- Bump @sentry/nextjs from 11.14.0 to 11.15.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4594
+- Bump the storybook group with 8 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4592
+- Bump getsentry/action-release from 3.7.2 to 3.9.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4591
+- Bump @testing-library/user-event from 14.6.12 to 14.6.13 in the testing-library group across 1 directory by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4589
+- Bump @reduxjs/toolkit from 2.14.0 to 2.15.0 in the redux group across 1 directory by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4590
+- Bump the react-query group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4593
+- Bump jdx/mise-action from 5.2.9 to 5.2.10 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4587
+- Bump https://github.com/zizmorcore/zizmor-pre-commit from v1.32.0 to 1.33.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4599
+- Bump @sentry/nextjs from 11.15.0 to 11.16.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4598
+- Bump jdx/mise-action from 5.2.10 to 5.3.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4597
+- Bump the codeql-action group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4595
+- Bump the react-query group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4596
+- Bump @sentry/nextjs from 11.16.0 to 11.17.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4600
+- Bump cross-spawn from 7.0.6 to 7.1.2 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4602
+- Bump https://github.com/gulfofmaine/odp-releaser from f72d177ef751e0dcd4db9fae55afb2d19427d25b to 5fadb7bf092a46fad098cee01008b2be733e7126 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4601
+- Bump https://github.com/gulfofmaine/odp-releaser from 5fadb7bf092a46fad098cee01008b2be733e7126 to 4a3bcc5850bb7bb423f41ba9ac9826205fc1f379 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4607
+- Bump @types/node from 26.6.6 to 26.6.10 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4606
+- Bump the storybook group with 8 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4604
+- Bump the codeql-action group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4603
+- Bump @types/react from 19.3.0 to 19.3.2 in the react group across 1 directory by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4605
+- Bump @sentry/nextjs from 11.17.0 to 11.18.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4613
+- Bump @types/node from 26.6.10 to 26.6.11 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4612
+- Bump @estruyf/github-actions-reporter from 1.14.0 to 1.14.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4611
+- Bump the vitest group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4610
+- Bump @types/react from 19.3.2 to 19.3.3 in the react group across 1 directory by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4608
+- Bump @sentry/nextjs from 11.18.0 to 11.19.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4614
+- Bump bootstrap from 5.3.8 to 5.3.9 in the bootstrap group across 1 directory by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4572
+- Bump sass from 1.106.1 to 1.108.2 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4568
+- Bump the openlayers group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4542
+- Bump @highcharts/react from 5.4.0 to 5.5.0 in the highcharts group across 1 directory by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4609
+- Bump sharp from 0.35.5 to 0.35.6 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4621
+- Bump @sentry/nextjs from 11.19.0 to 11.20.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4622
+- Bump eslint from 10.15.0 to 10.16.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4623
+- Storybook 11 by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4624
+- Upgrade Next.js from 16.4.6 to 16.5.0 by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4626
+- Next agents upgrade instructions by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4629
+
 # 1.2.0 - 10/30/2026
 
 Changes:
