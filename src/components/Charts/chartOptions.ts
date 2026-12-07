@@ -4,11 +4,14 @@ import type { Options } from "highcharts"
  * Options shared by every chart.
  *
  * `@highcharts/react` leaves Highcharts' defaults on (a "Chart title" and the Highcharts.com credits),
- * which the charts here never displayed, so switch them off. Dates are displayed in UTC.
+ * which the charts here never displayed, so switch them off.
+ *
+ * Dates are displayed in the browser's local timezone, so axis labels match the `toLocaleString()` tooltips.
+ * Highcharts 12+ defaults to UTC, so `timezone` must be explicitly `undefined` rather than omitted.
  */
 export const baseChartOptions: Options = {
   time: {
-    timezone: "UTC",
+    timezone: undefined,
   },
   title: {
     text: "",
