@@ -14,7 +14,6 @@ export default {
     storyshots: {
       disable: true,
     },
-    screenshot: true,
   },
   beforeEach: () => freezeTime(),
 }

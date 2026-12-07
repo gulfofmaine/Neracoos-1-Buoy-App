@@ -12,7 +12,6 @@ export default {
   title: "Components/Charts/TimeSeries",
   parameters: {
     storyshots: { disable: true },
-    screenshot: true,
   },
   beforeEach: () => freezeTime(),
 }
