@@ -1,0 +1,263 @@
+/**
+ * Water level platform fixture for stories.
+ *
+ * Source: https://buoybarn.neracoos.org/api/platforms/ (Portland Tide Station, CASM1),
+ * snapshot taken 2026-12-07 around 15:00Z.
+ * The Playwright fixtures for B1 can share this file.
+ */
+import { PlatformFeature } from "Features/ERDDAP/types"
+
+/** The instant "now" is frozen to for water level stories: after the observed reading (14:54Z), before most predicted tides */
+export const WL_SNAPSHOT_NOW = new Date("2026-12-07T15:00:00Z")
+
+// The API shape differs slightly from the types, so the snapshot is cast below:
+// - properties has extra fields (id, links, visible_graph_download, ndbc_site_id, programs, ...)
+// - depth is null (type: number | undefined) and the prediction's constraints is null
+const snapshot = {
+  id: "CASM1",
+  type: "Feature",
+  geometry: {
+    type: "Point",
+    coordinates: [-70.244178771974, 43.65726470947196],
+  },
+  properties: {
+    id: 171,
+    readings: [
+      {
+        value: 997.0,
+        time: "2026-12-07T14:00:00Z",
+        depth: null,
+        data_type: {
+          standard_name: "air_pressure_at_sea_level",
+          short_name: null,
+          long_name: "Air Pressure",
+          units: "hPa",
+        },
+        server: "https://data.neracoos.org/erddap/",
+        variable: "PRES",
+        constraints: {},
+        dataset: "NDBC_CASM1",
+        dataset_public_name: null,
+        start_time: "2023-03-17T20:17:38Z",
+        cors_proxy_url: "/api/servers/9/proxy/",
+        datum_offsets: {},
+        flood_levels: [],
+        highlighted: "No",
+        type: "Observation",
+        extrema: false,
+        extrema_values: {
+          max: { time: "2026-12-06T15:18:00+00:00", value: 1027.6 },
+          min: { time: "2026-12-07T14:00:00+00:00", value: 997.0 },
+        },
+      },
+      {
+        value: 12.1,
+        time: "2026-12-07T14:00:00Z",
+        depth: null,
+        data_type: {
+          standard_name: "air_temperature",
+          short_name: "AT",
+          long_name: "Air Temperature",
+          units: "celsius",
+        },
+        server: "https://data.neracoos.org/erddap/",
+        variable: "ATMP",
+        constraints: {},
+        dataset: "NDBC_CASM1",
+        dataset_public_name: null,
+        start_time: "1970-02-26T20:00:00Z",
+        cors_proxy_url: "/api/servers/9/proxy/",
+        datum_offsets: {},
+        flood_levels: [],
+        highlighted: "No",
+        type: "Observation",
+        extrema: false,
+        extrema_values: {
+          max: { time: "2026-12-07T13:30:00+00:00", value: 12.1 },
+          min: { time: "2026-12-06T15:30:00+00:00", value: 2.0 },
+        },
+      },
+      {
+        value: 1.388,
+        time: "2026-12-07T14:18:00Z",
+        depth: null,
+        data_type: {
+          standard_name: "predicted_sea_water_level",
+          short_name: "PWL",
+          long_name: "Predicted level of sea water",
+          units: "m",
+        },
+        server: "https://data.neracoos.org/erddap/",
+        variable: "predictedWL",
+        constraints: null,
+        dataset: "NOS_CASM1_WLTP6",
+        dataset_public_name: "NOAA Predicted Water Level",
+        start_time: "2025-01-20T21:11:21.330518Z",
+        cors_proxy_url: "/api/servers/9/proxy/",
+        datum_offsets: {},
+        flood_levels: [],
+        highlighted: "No",
+        type: "Prediction",
+        extrema: false,
+        extrema_values: {
+          max: { time: "2026-12-07T14:36:00+00:00", value: 1.41 },
+          min: { time: "2026-12-07T21:06:00+00:00", value: -1.629 },
+          tides: [
+            { tide: "high", time: "2026-12-07T14:36:00+00:00", value: 1.41 },
+            { tide: "low", time: "2026-12-07T21:06:00+00:00", value: -1.629 },
+            { tide: "high", time: "2026-12-08T03:18:00+00:00", value: 1.032 },
+            { tide: "low", time: "2026-12-08T09:06:00+00:00", value: -1.244 },
+            { tide: "high", time: "2026-12-08T15:18:00+00:00", value: 1.402 },
+            { tide: "low", time: "2026-12-08T21:48:00+00:00", value: -1.624 },
+            { tide: "high", time: "2026-12-09T04:00:00+00:00", value: 1.013 },
+            { tide: "low", time: "2026-12-09T09:48:00+00:00", value: -1.222 },
+            { tide: "high", time: "2026-12-09T16:00:00+00:00", value: 1.384 },
+            { tide: "low", time: "2026-12-09T22:24:00+00:00", value: -1.599 },
+            { tide: "high", time: "2026-12-10T04:42:00+00:00", value: 0.989 },
+            { tide: "low", time: "2026-12-10T10:24:00+00:00", value: -1.2 },
+          ],
+        },
+      },
+      {
+        value: 1.5689200000000003,
+        time: "2026-12-07T16:00:00Z",
+        depth: null,
+        data_type: {
+          standard_name: "sea_surface_height_above_geopotential_datum",
+          short_name: "Sea Surface Height",
+          long_name: "Sea surface height above geopotential datum (NAVD 88)",
+          units: "Meters",
+        },
+        server: "https://data.neracoos.org/erddap/",
+        variable: "navd_88_meters",
+        constraints: { "site_id=": "CASM1" },
+        dataset: "NWS_Hydromet_GYX",
+        dataset_public_name: "NWS HydroMet Forecast",
+        start_time: "2024-12-03T16:55:50.592327Z",
+        cors_proxy_url: "/api/servers/9/proxy/",
+        datum_offsets: {},
+        flood_levels: [],
+        highlighted: "No",
+        type: "Forecast",
+        extrema: false,
+        extrema_values: {
+          max: { time: "2026-12-07T15:00:00+00:00", value: 1.8432400000000002 },
+          min: { time: "2026-12-08T22:00:00+00:00", value: -1.81436 },
+          tides: [
+            { tide: "low", time: "2026-12-07T21:00:00+00:00", value: -1.50956 },
+            { tide: "high", time: "2026-12-08T03:00:00+00:00", value: 0.685 },
+            { tide: "low", time: "2026-12-08T09:00:00+00:00", value: -1.47908 },
+            { tide: "high", time: "2026-12-08T15:00:00+00:00", value: 1.1422000000000003 },
+            { tide: "low", time: "2026-12-08T22:00:00+00:00", value: -1.81436 },
+            { tide: "high", time: "2026-12-09T04:00:00+00:00", value: 0.9593200000000004 },
+            { tide: "low", time: "2026-12-09T10:00:00+00:00", value: -1.23524 },
+            { tide: "high", time: "2026-12-09T16:00:00+00:00", value: 1.35556 },
+            { tide: "low", time: "2026-12-09T22:00:00+00:00", value: -1.63148 },
+            { tide: "high", time: "2026-12-10T05:00:00+00:00", value: 1.02028 },
+          ],
+        },
+      },
+      {
+        value: 1.934,
+        time: "2026-12-07T14:54:00Z",
+        depth: null,
+        data_type: {
+          standard_name: "sea_surface_height_above_geopotential_datum",
+          short_name: "Sea Surface Height",
+          long_name: "Sea surface height above geopotential datum (NAVD 88)",
+          units: "Meters",
+        },
+        server: "https://data.neracoos.org/erddap/",
+        variable: "NAVD_meters",
+        constraints: {},
+        dataset: "NWLON_8418150",
+        dataset_public_name: null,
+        start_time: "2024-01-12T17:00:14Z",
+        cors_proxy_url: "/api/servers/9/proxy/",
+        datum_offsets: {
+          datum_mhhw_meters: 1.418,
+          datum_mhw_meters: 1.285,
+          datum_mtl_meters: -0.105,
+          datum_msl_meters: -0.095,
+          datum_mlw_meters: -1.496,
+          datum_mllw_meters: -1.601,
+        },
+        flood_levels: [
+          { name: "Major", min_value: 2.669, description: "" },
+          { name: "Moderate", min_value: 2.359, description: "" },
+          { name: "Minor", min_value: 2.059, description: "" },
+          { name: "Action", min_value: 1.599, description: "" },
+        ],
+        highlighted: "No",
+        type: "Observation",
+        extrema: false,
+        extrema_values: {
+          max: { time: "2026-12-07T14:24:00+00:00", value: 1.938 },
+          min: { time: "2026-12-06T20:18:00+00:00", value: -1.405 },
+          tides: [
+            { tide: "low", time: "2026-12-06T20:18:00+00:00", value: -1.405 },
+            { tide: "high", time: "2026-12-07T02:42:00+00:00", value: 1.142 },
+            { tide: "low", time: "2026-12-07T08:24:00+00:00", value: -0.9 },
+            { tide: "high", time: "2026-12-07T14:24:00+00:00", value: 1.938 },
+          ],
+        },
+      },
+      {
+        value: 8.4,
+        time: "2026-12-07T14:00:00Z",
+        depth: null,
+        data_type: {
+          standard_name: "sea_water_temperature",
+          short_name: "WT",
+          long_name: "Water Temperature",
+          units: "celsius",
+        },
+        server: "https://data.neracoos.org/erddap/",
+        variable: "WTMP",
+        constraints: {},
+        dataset: "NDBC_CASM1",
+        dataset_public_name: null,
+        start_time: "1970-02-26T20:00:00Z",
+        cors_proxy_url: "/api/servers/9/proxy/",
+        datum_offsets: {},
+        flood_levels: [],
+        highlighted: "No",
+        type: "Observation",
+        extrema: false,
+        extrema_values: {
+          max: { time: "2026-12-06T15:18:00+00:00", value: 8.5 },
+          min: { time: "2026-12-06T21:54:00+00:00", value: 7.9 },
+        },
+      },
+    ],
+    links: [],
+    attribution: [
+      {
+        program: { name: "NOAA NOS", website: "https://tidesandcurrents.noaa.gov/" },
+        attribution: "NOAA NOS Water Level Observation Network",
+      },
+    ],
+    alerts: [],
+    station_name: "Portland",
+    mooring_site_desc: "NOS Tide Gauge Portland, ME",
+    visible_graph_download: true,
+    platform_type: "Tide Station",
+    ndbc_site_id: "8418150",
+    uscg_light_letter: null,
+    uscg_light_num: null,
+    watch_circle_radius: null,
+    programs: [18],
+  },
+}
+
+export const waterLevelPlatform = snapshot as unknown as PlatformFeature
+
+/** A couple more minimal water level sensors for the sensor selector */
+export const otherWaterLevelSensors: PlatformFeature[] = [
+  { id: "BHBM3", station_name: "Boston, MA Tide Station" },
+  { id: "SEIM1", station_name: "Seavey Island, ME Tide Station" },
+].map(({ id, station_name }) => ({
+  ...waterLevelPlatform,
+  id,
+  properties: { ...waterLevelPlatform.properties, station_name },
+}))
