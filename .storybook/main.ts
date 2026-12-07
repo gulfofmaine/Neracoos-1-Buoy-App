@@ -1,7 +1,7 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import type { StorybookConfig } from "@storybook/nextjs-vite"
+import { defineMain } from "@storybook/nextjs-vite/node"
 
 const dirname = typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url))
 const src = path.resolve(dirname, "../src")
@@ -18,7 +18,7 @@ const aliases = [
   { find: /^util\//, replacement: `${src}/util/` },
 ]
 
-const config: StorybookConfig = {
+export default defineMain({
   stories: ["../src/**/*.stories.[jt]sx", "../app/**/*.stories.[jt]sx"],
 
   addons: ["@storybook/addon-a11y", "@storybook/addon-links", "@storybook/addon-docs", "@storybook/addon-vitest"],
@@ -38,5 +38,4 @@ const config: StorybookConfig = {
       { name: "neracoos-tsconfig-aliases", config: () => ({ resolve: { alias: aliases } }) },
     ],
   }),
-}
-export default config
+})

@@ -2,6 +2,13 @@
   "name": "src",
   "version": "1.2.1",
   "private": true,
+  "imports": {
+    "#*": [
+      "./*",
+      "./*.ts",
+      "./*.tsx"
+    ]
+  },
   "homepage": "http://mariners.neracoos.org/",
   "dependencies": {
     "@bprogress/next": "^3.2.12",

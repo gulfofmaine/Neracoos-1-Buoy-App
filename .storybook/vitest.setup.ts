@@ -1,4 +1,3 @@
-import { getHighcharts } from "@highcharts/react"
 import { expect } from "vitest"
 import { page, server } from "vitest/browser"
 
@@ -19,11 +18,6 @@ import { type VitestAfterEach } from "./preview"
  * comparison is skipped with a warning report. Regenerate baselines with `make update-screenshots` and compare
  * with `make test-screenshots` (see Makefile).
  */
-// Stories freeze the global Date (see freezeTime), but Highcharts' animation clock (Fx) reads Date, so entry
-// animations and animated resizes (e.g. a chart's `height`) never progress and screenshots capture half-drawn
-// charts. Disable animation so the first frame is the final frame. Set it on the Highcharts instance
-// @highcharts/react renders with (the ES-module build), not the UMD `highcharts` import.
-getHighcharts().setOptions({ chart: { animation: false }, plotOptions: { series: { animation: false } } })
 
 const SKIP_REASON =
   "Screenshot baselines are Linux-only, so this story was not compared. Run `make test-screenshots` to compare it in Docker."
