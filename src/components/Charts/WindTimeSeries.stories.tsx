@@ -11,7 +11,6 @@ export default {
   title: "Components/Charts/WindTimeSeriesChart",
   parameters: {
     storyshots: { disable: true },
-    screenshot: true,
   },
   // Freeze "now" shortly after the fixture data so `days` filtering is deterministic
   beforeEach: () => freezeTime(new Date("2020-10-01T14:30:00.000Z")),

@@ -10,7 +10,6 @@ export default {
   component: LargeTimeSeriesWaterLevelChart,
   parameters: {
     storyshots: { disable: true },
-    screenshot: true,
   },
   beforeEach: () => freezeTime(),
 }

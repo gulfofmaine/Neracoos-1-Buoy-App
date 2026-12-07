@@ -10,6 +10,10 @@ import { platforms } from "stories/platforms"
 const meta: Meta<typeof Superlatives> = {
   component: Superlatives,
   title: "ERDDAP/Superlatives",
+  parameters: {
+    // Baseline added in A1 (#4625)
+    skipScreenshot: true,
+  },
 }
 
 export default meta

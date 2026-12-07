@@ -62,6 +62,10 @@ export default defineConfig({
             instances: [{ browser: "chromium" }],
           },
           setupFiles: [".storybook/vitest.setup.ts"],
+          // @storybook/addon-vitest turns API writes off for browser projects unless set here. Screenshot
+          // baselines (--update) and the actual/diff images of a failed comparison are written through it.
+          // The browser API server only listens on localhost, so this matches Vitest's own default.
+          api: { allowWrite: true },
         },
       },
     ],

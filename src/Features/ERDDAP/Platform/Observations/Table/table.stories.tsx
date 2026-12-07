@@ -10,6 +10,8 @@ export default {
   component: ErddapObservationTable,
   title: "ERDDAP/ObservationTable/Current",
   parameters: {
+    // Baseline added in A1 (#4625)
+    skipScreenshot: true,
     storyshots: {
       disable: true,
     },
