@@ -3,9 +3,17 @@ import addonDocs from "@storybook/addon-docs"
 import addonLinks from "@storybook/addon-links"
 import { definePreview } from "@storybook/nextjs-vite"
 import type { StoryContext } from "@storybook/react"
+import { getHighcharts } from "@highcharts/react"
 import * as React from "react"
 
 import "../src/index.scss"
+
+// Stories freeze the global Date (see freezeTime), but Highcharts' animation clock (Fx) reads Date, so entry
+// animations and animated resizes (e.g. a chart's `height`) never progress: wind barbs stay invisible in the
+// Storybook UI and screenshots capture half-drawn charts. Disable animation so the first frame is the final frame,
+// both in the UI and in Vitest. Set it on the Highcharts instance @highcharts/react renders with (the ES-module
+// build), not the UMD `highcharts` import.
+getHighcharts().setOptions({ chart: { animation: false }, plotOptions: { series: { animation: false } } })
 
 // A single afterEach hook (the annotation itself may also be an array of hooks)
 export type VitestAfterEach = (context: StoryContext) => Promise<void> | void
