@@ -10,6 +10,28 @@ Fixes:
 
 Dependency updates:
 
+# 1.2.2 - 12/07/2026
+
+Changes:
+
+- Screenshot every Storybook story by default by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4631
+- Add screenshot baselines for existing non-chart stories by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4632
+- Add stories and screenshot baselines for navigation menus by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4636
+- Add stories and screenshot baselines for cards and conditions by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4637
+- Add stories and screenshot baselines for selectors and controls by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4642
+- Add stories and screenshot baselines for water-level components by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4643
+
+Fixes:
+
+- Show chart x-axis in the browser's local timezone by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4645
+
+Dependency updates:
+
+- Bump @reduxjs/toolkit from 2.15.0 to 2.16.0 in the redux group by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4641
+- Bump j178/prek-action from 3.1.1 to 3.1.2 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4640
+- Bump jdx/mise-action from 5.3.0 to 5.4.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4639
+- Update dependency node to v26.14.0 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4634
+
 # 1.2.1 - 12/06/2026
 
 Changes:
