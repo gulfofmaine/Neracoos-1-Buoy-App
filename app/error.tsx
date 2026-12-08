@@ -28,7 +28,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           information about the error, or try to launch the form.
         </p>
 
-        <Button color="primary" onClick={() => Sentry.showReportDialog({ eventId: eventId.current })}>
+        <Button variant="primary" onClick={() => Sentry.showReportDialog({ eventId: eventId.current })}>
           I&apos;ve got an idea what went wrong, please show me the form
         </Button>
 
@@ -38,7 +38,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           email us for help.
         </p>
 
-        <Button color="danger" onClick={() => reset()}>
+        <Button variant="danger" onClick={() => reset()}>
           Try again
         </Button>
       </Col>

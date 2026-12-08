@@ -103,7 +103,7 @@ export function WaterLevelObservationContent({ platform }: { platform: PlatformF
           </UseDatasets>
         </>
       ) : (
-        <Alert color="info">Tidal data for this sensor is currently unavailable</Alert>
+        <Alert variant="info">Tidal data for this sensor is currently unavailable</Alert>
       )}
     </div>
   )
