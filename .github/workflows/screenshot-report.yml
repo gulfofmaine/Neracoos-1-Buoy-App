@@ -1,10 +1,15 @@
 name: "Screenshot report"
 
-# Comments on a PR with the Storybook screenshot diffs from the "Push" workflow, so they can be reviewed in the PR.
+# Comments on a PR with the Storybook and Playwright screenshot diffs from the "Push" workflow, so they can be
+# reviewed in the PR.
 #
 # This runs from `workflow_run` so it has a write token without ever running the PR's code. It only treats the
-# uploaded `screenshot-diffs` artifact (see push.yml) as data: PNGs are validated by path, copied to the orphan
+# uploaded `screenshot-diffs-*` artifacts (see push.yml) as data: PNGs are validated by path, copied to the orphan
 # `screenshot-diffs` branch, and linked from one comment per PR.
+#
+# Both runners lay their diffs out the same way: <dir>/<test file>/<name>-actual-<project>.png (and -diff-), with
+# the baseline in <dir>/__screenshots__/<test file>/<name>-<project>.png. Playwright gets there through its
+# snapshotPathTemplate and tests/screenshots/diffReporter.ts.
 #
 # Comment `/accept-screenshots` on the PR to commit the new screenshots (see accept-screenshots.yml).
 
@@ -62,7 +67,9 @@ jobs:
         continue-on-error: true # there is no artifact when the failure was not a screenshot mismatch
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: screenshot-diffs
+          # screenshot-diffs-storybook and screenshot-diffs-playwright (and the older plain screenshot-diffs)
+          pattern: screenshot-diffs*
+          merge-multiple: true
           path: ${{ runner.temp }}/attachments
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
@@ -191,14 +198,14 @@ jobs:
             echo
             echo "${count} screenshot(s) differ from the committed baselines at \`${HEAD_SHA:0:7}\`."
             echo
-            echo "| Story | Expected | Actual | Diff |"
+            echo "| Screenshot | Expected | Actual | Diff |"
             echo "| --- | --- | --- | --- |"
             while IFS='|' read -r dir name slug expected_cell diff_cell; do
               expected="$expected_cell"
               case "$expected_cell" in EXPECTED_*) expected="<img src=\"${raw}/${slug}.expected.png\" width=\"300\">" ;; esac
               diffcell="$diff_cell"
               case "$diff_cell" in DIFF_*) diffcell="<img src=\"${raw}/${slug}.diff.png\" width=\"300\">" ;; esac
-              echo "| \`${name}\` | ${expected} | <img src=\"${raw}/${slug}.actual.png\" width=\"300\"> | ${diffcell} |"
+              echo "| \`${dir}\`<br>\`${name}\` | ${expected} | <img src=\"${raw}/${slug}.actual.png\" width=\"300\"> | ${diffcell} |"
             done < "$rows"
             echo
             echo "If these changes are intended, a maintainer can comment \`/accept-screenshots\` to commit the new"
