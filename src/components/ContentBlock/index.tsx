@@ -9,7 +9,7 @@ export interface Props {
  * Component to render HTML content
  */
 const ContentBlock = ({ content }: Props) => {
-  return <div dangerouslySetInnerHTML={{ __html: content }} />
+  return <div data-content-block dangerouslySetInnerHTML={{ __html: content }} />
 }
 
 export default ContentBlock
