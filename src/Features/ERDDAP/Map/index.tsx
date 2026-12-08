@@ -142,7 +142,7 @@ const LegendItem = ({ active }: { active: boolean }) => {
 }
 
 // ERDDAP map legend
-const MapLegend = () => {
+export const MapLegend = () => {
   return (
     <div className="map-key d-flex flex-column gap-1 bg-white border rounded-1 py-2 px-3">
       <LegendItem active={true} />

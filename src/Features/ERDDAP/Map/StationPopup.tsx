@@ -11,7 +11,6 @@ import { DataTypeConversion } from "Features/Units/Converter/conversions"
 import { UnitSystem } from "Features/Units/types"
 import { getGroupData } from "../Platform/Observations/LatestObsCards/latestObs"
 import { LocationArrowIcon } from "Shared/icons/iconsMap"
-import { group } from "node:console"
 
 interface Props {
   platformId: string
@@ -170,15 +169,16 @@ const StationName = ({ platform }: DataRendererProps) => {
   )
 }
 
+/** Popup body for a platform that has already been loaded: station name and a few current metrics. */
+export const StationPopupContent = ({ platform }: DataRendererProps) => (
+  <div className="d-flex flex-column justify-content-start">
+    <StationName platform={platform} />
+    <DataRenderer platform={platform} />
+  </div>
+)
+
 export const StationPopup = ({ platformId }: Props) => {
   return (
-    <UsePlatform platformId={platformId}>
-      {({ platform }) => (
-        <div className="d-flex flex-column justify-content-start">
-          <StationName platform={platform} />
-          <DataRenderer platform={platform} />
-        </div>
-      )}
-    </UsePlatform>
+    <UsePlatform platformId={platformId}>{({ platform }) => <StationPopupContent platform={platform} />}</UsePlatform>
   )
 }
