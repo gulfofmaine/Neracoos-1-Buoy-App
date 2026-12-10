@@ -1,7 +1,7 @@
 name: "Accept screenshots"
 
-# Comment `/accept-screenshots` on a pull request to regenerate the Storybook screenshot baselines and commit them
-# to the PR branch.
+# Comment `/accept-screenshots` on a pull request to regenerate the Storybook and Playwright screenshot baselines and
+# commit them to the PR branch.
 #
 # Safety:
 # - only members, owners and collaborators can trigger it
@@ -94,7 +94,7 @@ jobs:
   update:
     name: Regenerate screenshots
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     needs: check
     permissions:
       contents: read
@@ -117,8 +117,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Regenerate screenshot baselines
+      - name: Regenerate Storybook screenshot baselines
         run: npx vitest run --project=storybook --update
+
+      # CI's Playwright job tests the production Docker image. A `next start` of the same commit serves the same
+      # pages, so its screenshots match. Only the screenshot specs run here, not the live-data functional specs.
+      - name: Build the app
+        run: npm run build
+
+      - name: Regenerate Playwright screenshot baselines
+        run: |
+          npm run start > "${RUNNER_TEMP}/next.log" 2>&1 &
+          timeout 60 sh -c 'until node -e "fetch(\"http://127.0.0.1:3000\").then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"; do sleep 2; done' \
+            || { cat "${RUNNER_TEMP}/next.log"; exit 1; }
+          npx playwright test tests/screenshots --update-snapshots=changed
 
       - name: Collect changed baselines
         run: |

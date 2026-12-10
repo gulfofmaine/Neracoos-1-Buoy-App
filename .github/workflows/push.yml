@@ -185,11 +185,12 @@ jobs:
         if: env.CODACY_PROJECT_TOKEN == null
         run: npm run test-ci
 
-      - name: Upload screenshot diffs
+      # Read by screenshot-report.yml, which matches every `screenshot-diffs*` artifact
+      - name: Upload Storybook screenshot diffs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: screenshot-diffs
+          name: screenshot-diffs-storybook
           path: .vitest/attachments/
           retention-days: 14
           if-no-files-found: ignore
@@ -212,40 +213,18 @@ jobs:
       #     cp -r storybook-public /tmp/storybook-public
 
   playwright:
-    name: Playwright integration tests
+    name: Playwright integration and screenshot tests
     runs-on: ubuntu-24.04
-    needs: build-prod
+    needs: [build-prod, playwright_version]
     timeout-minutes: 30
     permissions:
       contents: read
-
-    env:
-      # Playwright uses this env var for the browser install path. See:
-      # https://playwright.dev/docs/ci#directories-to-cache
-      # It makes most sense to default this to something cross-platform
-      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/ms-playwright
 
     steps:
       - name: "Checkout"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: mise action
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
-
-      - name: Cache node modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        env:
-          cache-name: cache-node-modules
-        with:
-          # npm cache files are stored in `~/.npm` on Linux/macOS
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
 
       - name: Download production image artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -261,33 +240,29 @@ jobs:
       - name: Start container
         run: docker compose up -d client
 
-      - name: Install dependencies
-        run: npm ci
-
-      # Use Playwright version as part of the cache key
-      # AFAIK this is a x-platform way to get your installed Playwright version.
-      # Be sure to be diligent in specifying ^, ~, or locked versions.
-      - run: |
-          echo "PLAYWRIGHT_VERSION=$(node -e "process.stdout.write(require('@playwright/test/package.json').version)")" >> $GITHUB_OUTPUT
-        id: playwright-version
-
-      # Cache action
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        id: playwright-cache
-        with:
-          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.PLAYWRIGHT_VERSION }}
-          path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
-
-      # This command should work and only be ran on cold cache
-      - run: npx playwright install
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-
       - name: Wait for container to become available
-        run: npx wait-on http://localhost:3000
-        timeout-minutes: 1
+        run: timeout 60 sh -c 'until curl -sf -o /dev/null http://127.0.0.1:3000; do sleep 2; done'
+        timeout-minutes: 2
 
+      # The tests run in the Playwright image, the same one the screenshot baselines are rendered in
+      # (see `make update-e2e-screenshots`), so fonts and rendering match. Host networking reaches the app container.
       - name: Run Playwright tests
-        run: npm run test:e2e
+        env:
+          PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v${{ needs.playwright_version.outputs.version }}-noble
+        run: |
+          docker run --rm --network host --ipc=host -e CI \
+            -v "$PWD:/work" -v /work/node_modules -w /work \
+            "$PLAYWRIGHT_IMAGE" sh -c "npm ci && npx playwright test"
+
+      # Read by screenshot-report.yml, which matches every `screenshot-diffs*` artifact
+      - name: Upload Playwright screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshot-diffs-playwright
+          path: .playwright/attachments/
+          retention-days: 14
+          if-no-files-found: ignore
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
