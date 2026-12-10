@@ -58,6 +58,7 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:codegen": "playwright codegen 127.0.0.1:3000",
     "test:speed": "playwright test speed",
+    "record:har": "RECORD_HAR=1 playwright test tests/screenshots --project=chromium --workers=1",
     "docs": "typedoc",
     "test:coverage": "vitest run --coverage",
     "test-ci": "vitest run",
