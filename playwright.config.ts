@@ -19,6 +19,8 @@ const screenshotsOnly = /screenshots\/.*\.spec\.ts/
  */
 export default defineConfig({
   testDir: "./tests",
+  /* The screenshot tests run five projects at once in a container, and some pages are heavy */
+  timeout: 60_000,
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
