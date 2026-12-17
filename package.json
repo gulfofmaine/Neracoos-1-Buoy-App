@@ -32,7 +32,7 @@
     "next": "16.5.1",
     "ol": "^10.11.0",
     "prop-types": "^15.8.1",
-    "query-string": "^10.0.0",
+    "query-string": "^10.0.1",
     "react": "19.3.1",
     "react-app-polyfill": "^3.0.0",
     "react-bootstrap": "^2.10.10",
