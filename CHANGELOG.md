@@ -10,6 +10,42 @@ Fixes:
 
 Dependency updates:
 
+# 1.2.3 - 12/18/2026
+
+Changes:
+
+- Add stories and screenshot baselines for map legend and station popup by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4650
+- Add stories and screenshot baselines for pages, lists, banners and icons by @abkfenris in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4651
+
+Dependency updates:
+
+- Bumping Node version to 26.15.1 by @Dylan-Pugh in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4677
+- Update node Docker tag to v26.14.0 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4647
+- Update dependency node to v26.15.0 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4663
+- Update node Docker tag to v26.15.0 by @renovate[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4672
+- Bump https://github.com/gulfofmaine/odp-releaser from 4a3bcc5850bb7bb423f41ba9ac9826205fc1f379 to 2334c4eb36f22cd9147571a769a102c523f27304 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4649
+- Bump @sentry/nextjs from 11.20.0 to 11.21.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4648
+- Bump @sentry/nextjs from 11.21.0 to 11.22.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4657
+- Bump @vitejs/plugin-react from 6.3.0 to 6.3.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4656
+- Bump the playwright group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4655
+- Bump the turf group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4654
+- Bump @testing-library/user-event from 14.6.13 to 14.6.14 in the testing-library group by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4653
+- Bump jdx/mise-action from 5.4.0 to 5.5.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4652
+- Bump @sentry/nextjs from 11.22.0 to 11.23.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4661
+- Bump https://github.com/rbubley/mirrors-prettier from v3.10.1 to 3.10.2 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4662
+- Bump the react-query group with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4664
+- Bump the next group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4668
+- Bump @sentry/nextjs from 11.23.0 to 11.24.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4669
+- Bump jdx/mise-action from 5.5.0 to 5.6.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4665
+- Bump the storybook group across 1 directory with 8 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4666
+- Bump the react-query group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4667
+- Bump https://github.com/gulfofmaine/odp-releaser from 2334c4eb36f22cd9147571a769a102c523f27304 to d25118fa0844d67da7f0a10377710db4115516af by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4671
+- Bump sass from 1.108.2 to 1.109.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4670
+- Bump the codeql-action group with 3 updates by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4673
+- Bump @sentry/nextjs from 11.24.0 to 11.25.0 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4675
+- Bump query-string from 10.0.0 to 10.0.1 by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4676
+- Bump @testing-library/user-event from 14.6.14 to 14.6.15 in the testing-library group by @dependabot[bot] in https://github.com/gulfofmaine/Neracoos-1-Buoy-App/pull/4674
+
 # 1.2.2 - 12/07/2026
 
 Changes:
